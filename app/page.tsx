@@ -1,13 +1,15 @@
 import Hero from "@/components/Hero";
-import WhatItIs from "@/components/WhatItIs";
-import Footer from "@/components/Footer";
+import Statement from "@/components/Statement";
+import PastEvents from "@/components/PastEvents";
+import Subscribe from "@/components/Subscribe";
 
 export default function Home() {
   return (
     <main>
       <Hero />
-      <WhatItIs />
-      <Footer />
+      <Statement />
+      <PastEvents />
+      <Subscribe />
     </main>
   );
 }

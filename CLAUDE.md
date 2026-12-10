@@ -11,7 +11,7 @@ Note on naming: the brand on this site is "Founders Game" (hero reads
 FOUNDERS / GAME around the chips). Domains owned: foundersgame.com and
 founderspoker.com.
 
-## The site is ONE page: hero, one statement, footer
+## The site is ONE page: hero, one line of copy, past events, email signup
 
 ### 1. Hero — the scroll-driven chips (the signature element)
 - Full-viewport hero. Center: three 3D poker chips, delivered as a rendered
@@ -25,27 +25,47 @@ founderspoker.com.
   vertically centered, tight tracking. On mobile, stack: FOUNDERS above
   the chips, GAME below.
 
-### 2. The statement
-One line, large readable type:
-"Invite-only poker for founders and investors."
+### 2. The statement (2026-12-10)
+One line, large readable type, nothing under it:
+"We host poker nights for people in tech."
+Owner wants copy simple, straightforward and not AI-sounding: plain
+sentences, no fragment triplets, no "not X, it's Y" lines.
 
-Below it, dimmed and smaller, the only explanatory copy on the page
-(owner-written; don't wordsmith it into ad rhythm):
-"There's no buy-in. Games are intentionally small, two or three tables
-max. Games are tournament style, with a prize for the winner. The point
-is to get interesting people at a table and start interesting
-conversations."
+The previous copy, for reference:
+"Invite-only poker for founders and investors." / "There's no buy-in.
+Games are intentionally small, two or three tables max. Games are
+tournament style, with a prize for the winner. The point is to get
+interesting people at a table and start interesting conversations."
+Don't add more copy without the owner.
 
-That's the entire pitch. Earlier iterations carried event details
-(Game 001 copy, "Doors at six. Cards at seven."), season positioning
-("Nine seats a table."), a sponsors section, and email CTAs — all were
-deliberately removed. The page explains nothing and offers no contact
-path; invitations and sponsor outreach happen entirely off-site. Don't
-reintroduce any of it without being asked.
+Earlier iterations carried event details (Game 001 copy, "Doors at six.
+Cards at seven."), season positioning ("Nine seats a table."), a sponsors
+section, and email CTAs — all were deliberately removed. The page offers
+no contact path; invitations and sponsor outreach happen off-site.
 
-Footer: minimal — wordmark (text only, no logo mark), privacy policy
-link, official rules link, disclaimer line (see Copy guardrails). No
-email anywhere on the page.
+### 3. Past events (2026-12-10, owner's request)
+Heading "Past events", then one square photo collage per game: "SF Game 1"
+and "NY Game 1" (components/PastEvents.tsx, components/Collage.tsx). Photos
+are the owner's own event stills in public/events/<game>/. Each collage
+packs its photos unevenly into a 12×12 grid; the layouts in PastEvents.tsx
+tile the square exactly. On hover a tile grows slightly and the others dim
+(.collage styles in globals.css); off under reduced motion and on touch.
+
+### 4. Email signup (2026-12-10, owner's request)
+"Stay up to date on future events." with an email field and a Subscribe
+button (components/Subscribe.tsx, `subscribe` in app/actions.ts). Signups
+go to a Google Sheet: the action posts { email, secret } to a Google Apps
+Script web app (scripts/signup-sheet.gs, setup steps at its top), which
+appends new addresses to a "Signups" tab. Config: SIGNUP_SHEET_URL and
+SIGNUP_SHEET_SECRET (.env.local, and Vercel for production). Without them,
+development only logs the address and production shows an error instead
+of a false thank-you.
+
+Footer: removed entirely (2026-12-10). The /rules and /privacy pages still
+exist but nothing links to them. No contact email on the page.
+
+Invite page: parked. The code lives in app/_invite (a private folder, so
+Next.js doesn't route it); rename it back to app/invite to restore /invite.
 
 ## Application form (DORMANT — not on the page)
 The site is invite-only for now; there is no application. The form
@@ -109,8 +129,9 @@ swap in the real number, keep the flat delivery.
   hero type sets the register for the whole page.
 - Palette: Black background, white (#F5EFE0) type
 - Generous whitespace, few decorations. The chips are the only
-  illustration on the page — no stock photos, no card-suit confetti,
-  no neon.
+  illustration on the page; the only photos are the owner's own event
+  stills in the past-events collages — no stock photos, no card-suit
+  confetti, no neon.
 - Spend the boldness in the hero; keep sections 2–4 quiet, disciplined,
   type-led.
 - Mobile-first. The hero must feel just as intentional on a phone
@@ -122,8 +143,9 @@ swap in the real number, keep the flat delivery.
   no 3D/WebGL runtime. framer-motion drives the scroll progress that seeks it.
 - framer-motion for scroll progress and section reveals (subtle only)
 - Deploy: Vercel. Analytics: Vercel Analytics or Plausible.
-- Forms: none mounted for MVP (the application is dormant and submissions are
-  rejected by its server action). No database, no CMS.
+- Forms: the email signup is the only one mounted; it writes to a Google
+  Sheet through an Apps Script web app. The application is dormant and its
+  server action rejects submissions. No database, no CMS.
 
 ## Conventions
 - Components in /components, PascalCase, one per file
@@ -138,7 +160,8 @@ swap in the real number, keep the flat delivery.
 - Always "free to attend" and "no buy-in"
 - Never promise investment outcomes, returns, or introductions-for-fees
 - Prize language per Prizes section — sponsor-funded, stated flat
-- Stub a /rules page link in the footer (official contest rules:
+- (Footer removed 2026-12-10 — the rules link and disclaimer below are
+  off the page; flag before any prize copy goes live.) Stub a /rules page link in the footer (official contest rules:
   eligibility, no purchase necessary, prizes, tax note) — final text
   comes from a lawyer
 - Footer disclaimer: events are private, invitation-based social
