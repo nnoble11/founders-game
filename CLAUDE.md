@@ -11,7 +11,7 @@ Note on naming: the brand on this site is "Founders Game" (hero reads
 FOUNDERS / GAME around the chips). Domains owned: foundersgame.com and
 founderspoker.com.
 
-## The site is ONE page: currently the hero only
+## The site is ONE page: hero and one line of copy
 
 ### 1. Hero — the scroll-driven chips (the signature element)
 - Full-viewport hero. Center: three 3D poker chips, delivered as a rendered
@@ -25,14 +25,18 @@ founderspoker.com.
   vertically centered, tight tracking. On mobile, stack: FOUNDERS above
   the chips, GAME below.
 
-### 2. Copy — removed, being rewritten (2026-12-10)
-The statement and footer were taken off the page at the owner's request;
-the page is currently the hero alone. The old copy, for reference:
+### 2. The statement (2026-12-10)
+One line, large readable type, nothing under it:
+"We host poker nights for people in tech."
+Owner wants copy simple, straightforward and not AI-sounding: plain
+sentences, no fragment triplets, no "not X, it's Y" lines.
+
+The previous copy, for reference:
 "Invite-only poker for founders and investors." / "There's no buy-in.
 Games are intentionally small, two or three tables max. Games are
 tournament style, with a prize for the winner. The point is to get
 interesting people at a table and start interesting conversations."
-New copy is being drafted with the owner; don't add copy back without it.
+Don't add more copy without the owner.
 
 Earlier iterations carried event details (Game 001 copy, "Doors at six.
 Cards at seven."), season positioning ("Nine seats a table."), a sponsors
