@@ -11,7 +11,7 @@ Note on naming: the brand on this site is "Founders Game" (hero reads
 FOUNDERS / GAME around the chips). Domains owned: foundersgame.com and
 founderspoker.com.
 
-## The site is ONE page: hero and one line of copy
+## The site is ONE page: hero, one line of copy, past events, email signup
 
 ### 1. Hero — the scroll-driven chips (the signature element)
 - Full-viewport hero. Center: three 3D poker chips, delivered as a rendered
@@ -43,8 +43,26 @@ Cards at seven."), season positioning ("Nine seats a table."), a sponsors
 section, and email CTAs — all were deliberately removed. The page offers
 no contact path; invitations and sponsor outreach happen off-site.
 
+### 3. Past events (2026-12-10, owner's request)
+Heading "Past events", then one square photo collage per game: "SF Game 1"
+and "NY Game 1" (components/PastEvents.tsx, components/Collage.tsx). Photos
+are the owner's own event stills in public/events/<game>/. Each collage
+packs its photos unevenly into a 12×12 grid; the layouts in PastEvents.tsx
+tile the square exactly. On hover a tile grows slightly and the others dim
+(.collage styles in globals.css); off under reduced motion and on touch.
+
+### 4. Email signup (2026-12-10, owner's request)
+"Stay up to date on future events." with an email field and a Subscribe
+button (components/Subscribe.tsx, `subscribe` in app/actions.ts). Signups
+go to a Google Sheet: the action posts { email, secret } to a Google Apps
+Script web app (scripts/signup-sheet.gs, setup steps at its top), which
+appends new addresses to a "Signups" tab. Config: SIGNUP_SHEET_URL and
+SIGNUP_SHEET_SECRET (.env.local, and Vercel for production). Without them,
+development only logs the address and production shows an error instead
+of a false thank-you.
+
 Footer: removed entirely (2026-12-10). The /rules and /privacy pages still
-exist but nothing links to them. No email anywhere on the page.
+exist but nothing links to them. No contact email on the page.
 
 Invite page: parked. The code lives in app/_invite (a private folder, so
 Next.js doesn't route it); rename it back to app/invite to restore /invite.
@@ -111,8 +129,9 @@ swap in the real number, keep the flat delivery.
   hero type sets the register for the whole page.
 - Palette: Black background, white (#F5EFE0) type
 - Generous whitespace, few decorations. The chips are the only
-  illustration on the page — no stock photos, no card-suit confetti,
-  no neon.
+  illustration on the page; the only photos are the owner's own event
+  stills in the past-events collages — no stock photos, no card-suit
+  confetti, no neon.
 - Spend the boldness in the hero; keep sections 2–4 quiet, disciplined,
   type-led.
 - Mobile-first. The hero must feel just as intentional on a phone
@@ -124,8 +143,9 @@ swap in the real number, keep the flat delivery.
   no 3D/WebGL runtime. framer-motion drives the scroll progress that seeks it.
 - framer-motion for scroll progress and section reveals (subtle only)
 - Deploy: Vercel. Analytics: Vercel Analytics or Plausible.
-- Forms: none mounted for MVP (the application is dormant and submissions are
-  rejected by its server action). No database, no CMS.
+- Forms: the email signup is the only one mounted; it writes to a Google
+  Sheet through an Apps Script web app. The application is dormant and its
+  server action rejects submissions. No database, no CMS.
 
 ## Conventions
 - Components in /components, PascalCase, one per file

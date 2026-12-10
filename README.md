@@ -22,6 +22,27 @@ npm run dev
 - `prefers-reduced-motion` freezes the hero video at a static frame and
   disables reveals.
 
+## Past events
+
+Photos for the collages live in `public/events/<game>/`. Each game's layout
+(which photo sits where on a 12×12 grid) is in `components/PastEvents.tsx`.
+
+## Email signup
+
+The "Stay up to date on future events" form saves addresses to the
+"Signups" tab of the fg-emails Google Sheet, through a Google Apps Script
+web app ("Founders Game signups", attached to that Sheet). One-time setup
+steps are at the top of `scripts/signup-sheet.gs`; the deployed copy also
+has the secret and the Sheet's ID filled in. The site needs two environment
+variables, in `.env.local` and in Vercel:
+
+- `SIGNUP_SHEET_URL`: the deployed web app URL (ends in `/exec`)
+- `SIGNUP_SHEET_SECRET`: a long random string that matches `SECRET` in the
+  script
+
+Without them, `npm run dev` only logs the address and the live site shows an
+error instead of saving it.
+
 ## Private invitation (parked)
 
 The invitation lives in `app/_invite`. The leading underscore makes it a
