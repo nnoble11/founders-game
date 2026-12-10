@@ -11,7 +11,7 @@ const archivo = Archivo({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.founders-game.com"),
-  title: "Founders Game — invite-only poker",
+  title: "Founders Game",
   description: "We host poker nights for people in tech.",
 };
 
