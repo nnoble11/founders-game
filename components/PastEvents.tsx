@@ -40,17 +40,17 @@ const EVENTS: PastEvent[] = [
 
 export default function PastEvents() {
   return (
-    <section aria-labelledby="past-events-heading" className="mx-auto max-w-5xl px-6 pb-32 md:pb-44">
+    <section aria-labelledby="past-events-heading" className="mx-auto max-w-7xl px-5 pb-20 md:px-10 md:pb-28">
       <Reveal>
         <h2 id="past-events-heading" className="text-2xl leading-snug md:text-4xl md:leading-tight">
           Past events
         </h2>
       </Reveal>
-      <div className="mt-10 grid gap-14 md:mt-14 lg:grid-cols-2 lg:gap-10">
+      <div className="mt-8 grid gap-12 md:mt-10 lg:grid-cols-2 lg:gap-8">
         {EVENTS.map((event, i) => (
           <Reveal key={event.title} delay={i * 0.12}>
             <article aria-label={event.title}>
-              <h3 className="mb-4 text-lg font-medium md:text-xl">{event.title}</h3>
+              <h3 className="mb-3 text-lg font-medium md:text-xl">{event.title}</h3>
               <Collage tiles={event.tiles} />
             </article>
           </Reveal>

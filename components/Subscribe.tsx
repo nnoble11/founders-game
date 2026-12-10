@@ -11,20 +11,20 @@ export default function Subscribe() {
   const error = state.status === "error" ? state.message : undefined;
 
   return (
-    <section aria-labelledby="subscribe-heading" className="mx-auto max-w-5xl px-6 pb-40 md:pb-56">
+    <section aria-labelledby="subscribe-heading" className="mx-auto max-w-7xl px-5 pb-24 md:px-10 md:pb-32">
       <Reveal>
         <h2 id="subscribe-heading" className="text-2xl leading-snug md:text-4xl md:leading-tight">
           Stay up to date on future events.
         </h2>
 
         {state.status === "success" ? (
-          <p role="status" className="mt-10 text-lg text-bone/70">
+          <p role="status" className="mt-8 text-lg text-bone/70">
             Thanks. We&apos;ll email you about the next one.
           </p>
         ) : (
           <form
             action={formAction}
-            className="mt-10 flex max-w-xl flex-col gap-6 sm:flex-row sm:items-end sm:gap-8"
+            className="mt-8 flex max-w-xl flex-col gap-6 sm:flex-row sm:items-end sm:gap-8"
           >
             <div className="flex-1">
               <label htmlFor="subscribe-email" className="sr-only">

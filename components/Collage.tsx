@@ -14,8 +14,9 @@ export type CollageTile = {
 };
 
 const GRID = 12;
-// Rendered collage width from lg up: half of the max-w-5xl content column.
-const DESKTOP_WIDTH = 470;
+// Widest rendered collage from lg up: half of the max-w-7xl content column
+// (1280 − 2×40 padding − 32 gap) / 2.
+const DESKTOP_WIDTH = 584;
 
 /**
  * object-cover fills the tile, so the photo has to be at least as wide as the
