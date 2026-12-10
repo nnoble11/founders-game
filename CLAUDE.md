@@ -11,7 +11,7 @@ Note on naming: the brand on this site is "Founders Game" (hero reads
 FOUNDERS / GAME around the chips). Domains owned: foundersgame.com and
 founderspoker.com.
 
-## The site is ONE page: hero, one statement, footer
+## The site is ONE page: currently the hero only
 
 ### 1. Hero — the scroll-driven chips (the signature element)
 - Full-viewport hero. Center: three 3D poker chips, delivered as a rendered
@@ -25,27 +25,25 @@ founderspoker.com.
   vertically centered, tight tracking. On mobile, stack: FOUNDERS above
   the chips, GAME below.
 
-### 2. The statement
-One line, large readable type:
-"Invite-only poker for founders and investors."
+### 2. Copy — removed, being rewritten (2026-12-10)
+The statement and footer were taken off the page at the owner's request;
+the page is currently the hero alone. The old copy, for reference:
+"Invite-only poker for founders and investors." / "There's no buy-in.
+Games are intentionally small, two or three tables max. Games are
+tournament style, with a prize for the winner. The point is to get
+interesting people at a table and start interesting conversations."
+New copy is being drafted with the owner; don't add copy back without it.
 
-Below it, dimmed and smaller, the only explanatory copy on the page
-(owner-written; don't wordsmith it into ad rhythm):
-"There's no buy-in. Games are intentionally small, two or three tables
-max. Games are tournament style, with a prize for the winner. The point
-is to get interesting people at a table and start interesting
-conversations."
+Earlier iterations carried event details (Game 001 copy, "Doors at six.
+Cards at seven."), season positioning ("Nine seats a table."), a sponsors
+section, and email CTAs — all were deliberately removed. The page offers
+no contact path; invitations and sponsor outreach happen off-site.
 
-That's the entire pitch. Earlier iterations carried event details
-(Game 001 copy, "Doors at six. Cards at seven."), season positioning
-("Nine seats a table."), a sponsors section, and email CTAs — all were
-deliberately removed. The page explains nothing and offers no contact
-path; invitations and sponsor outreach happen entirely off-site. Don't
-reintroduce any of it without being asked.
+Footer: removed entirely (2026-12-10). The /rules and /privacy pages still
+exist but nothing links to them. No email anywhere on the page.
 
-Footer: minimal — wordmark (text only, no logo mark), privacy policy
-link, official rules link, disclaimer line (see Copy guardrails). No
-email anywhere on the page.
+Invite page: parked. The code lives in app/_invite (a private folder, so
+Next.js doesn't route it); rename it back to app/invite to restore /invite.
 
 ## Application form (DORMANT — not on the page)
 The site is invite-only for now; there is no application. The form
@@ -138,7 +136,8 @@ swap in the real number, keep the flat delivery.
 - Always "free to attend" and "no buy-in"
 - Never promise investment outcomes, returns, or introductions-for-fees
 - Prize language per Prizes section — sponsor-funded, stated flat
-- Stub a /rules page link in the footer (official contest rules:
+- (Footer removed 2026-12-10 — the rules link and disclaimer below are
+  off the page; flag before any prize copy goes live.) Stub a /rules page link in the footer (official contest rules:
   eligibility, no purchase necessary, prizes, tax note) — final text
   comes from a lawyer
 - Footer disclaimer: events are private, invitation-based social

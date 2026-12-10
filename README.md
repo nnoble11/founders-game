@@ -22,13 +22,11 @@ npm run dev
 - `prefers-reduced-motion` freezes the hero video at a static frame and
   disables reveals.
 
-## Private invitation
+## Private invitation (parked)
 
-The unlisted invitation uses one universal URL:
-
-```text
-/invite
-```
+The invitation lives in `app/_invite`. The leading underscore makes it a
+private folder, so Next.js does not route it and the page is offline. To put
+it back at `/invite`, rename the folder to `app/invite`.
 
 The current Luma RSVP page is built in, and `NEXT_PUBLIC_LUMA_URL` can override
 it for a future event. The supplied, cropped card artwork is stored at
