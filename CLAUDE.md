@@ -142,7 +142,8 @@ swap in the real number, keep the flat delivery.
 - Hero chips are a rendered video (public/test01.mp4), scrubbed by scroll —
   no 3D/WebGL runtime. framer-motion drives the scroll progress that seeks it.
 - framer-motion for scroll progress and section reveals (subtle only)
-- Deploy: Vercel. Analytics: Vercel Analytics or Plausible.
+- Deploy: Vercel. Analytics: Vercel Web Analytics (`<Analytics />` in
+  app/layout.tsx); it also has to be enabled in the Vercel project.
 - Forms: the email signup is the only one mounted; it writes to a Google
   Sheet through an Apps Script web app. The application is dormant and its
   server action rejects submissions. No database, no CMS.
